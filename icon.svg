@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0F172A"/>
+      <stop offset="50%" stop-color="#312E81"/>
+      <stop offset="100%" stop-color="#6D28D9"/>
+    </linearGradient>
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FDE047"/>
+      <stop offset="100%" stop-color="#F59E0B"/>
+    </linearGradient>
+  </defs>
+  <!-- Rounded App Tile -->
+  <rect width="512" height="512" rx="112" fill="url(#bgGrad)"/>
+  <!-- Subtle Glow Ring -->
+  <circle cx="256" cy="256" r="185" fill="none" stroke="#818CF8" stroke-opacity="0.28" stroke-width="10"/>
+  <!-- Sparkles -->
+  <circle cx="118" cy="128" r="10" fill="#FDE047" opacity="0.9"/>
+  <circle cx="398" cy="116" r="14" fill="#F472B6" opacity="0.85"/>
+  <circle cx="404" cy="378" r="9" fill="#34D399" opacity="0.9"/>
+  <!-- Musical Beam Note (Melophony Emblem) -->
+  <g fill="url(#goldGrad)">
+    <path d="M206 142 L360 112 C372 110 382 119 382 131 L382 324 C382 356 352 382 316 382 C282 382 258 360 258 332 C258 304 282 282 316 282 C328 282 339 285 348 290 L348 176 L226 200 L226 350 C226 382 196 408 160 408 C126 408 102 386 102 358 C102 330 126 308 160 308 C172 308 183 311 192 316 L192 158 C192 150 198 144 206 142 Z"/>
+  </g>
+  <!-- Little Crown Accent -->
+  <path d="M222 96 L240 68 L256 88 L272 68 L290 96 Z" fill="#FDE047"/>
+</svg>
