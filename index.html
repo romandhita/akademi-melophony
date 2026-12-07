@@ -1186,13 +1186,13 @@
       return `
         <h2 class="font-display text-2xl font-bold text-slate-900 mb-1">🗺️ Peta Petualangan 13 Level</h2>
         <p class="text-xs sm:text-sm text-slate-500 mb-4">Mulai dari Pulau Pemula (1 SD) hingga Puncak Simfoni (Universitas Internasional).</p>
-        <div class="flex gap-2 overflow-x-auto no-scrollbar pb-3 mb-4">
+        <div class="grid grid-cols-4 sm:grid-cols-7 lg:grid-cols-13 gap-2 mb-4">
           ${GAME_LEVELS.map(g => {
             const unl = g.level <= kid.unlocked_level, clr = kid.cleared_levels.includes(g.level), act = state.selectedMapLevel === g.level;
-            return `<button onclick="state.selectedMapLevel=${g.level}; playSfx('click'); renderApp()" class="shrink-0 w-24 p-2.5 rounded-2xl border-2 text-center ${act ? 'border-indigo-600 bg-indigo-50' : unl ? 'border-slate-200 bg-white' : 'border-slate-200 bg-slate-100 opacity-70'}">
-              <div class="text-xl mb-0.5">${clr ? '🏆' : unl ? g.bossIcon : '🔒'}</div>
-              <div class="font-display font-bold text-xs">Level ${g.level}</div>
-              <div class="text-[10px] text-slate-500 truncate">${g.rank}</div>
+            return `<button onclick="state.selectedMapLevel=${g.level}; playSfx('click'); renderApp()" class="p-2 rounded-2xl border-2 text-center transition ${act ? 'border-indigo-600 bg-indigo-50 shadow-sm' : unl ? 'border-slate-200 bg-white hover:border-indigo-300' : 'border-slate-200 bg-slate-100 opacity-70'}">
+              <div class="text-lg sm:text-xl mb-0.5">${clr ? '🏆' : unl ? g.bossIcon : '🔒'}</div>
+              <div class="font-display font-bold text-[11px] sm:text-xs">Lvl ${g.level}</div>
+              <div class="text-[9px] sm:text-[10px] text-slate-500 truncate">${g.rank}</div>
             </button>`;
           }).join('')}
         </div>
@@ -1208,9 +1208,9 @@
             : `<button onclick="startBossBattle(${sel.level})" class="game-btn shrink-0 px-5 py-3 rounded-2xl bg-white text-slate-900 font-extrabold text-xs sm:text-sm">${sel.bossIcon} ${cleared ? 'Tantang Ulang Bos' : '⚔️ Ujian Bos Level ' + sel.level}</button>`}
         </div>
 
-        <div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-2 mb-4">
-          <button onclick="state.filterSubject='all'; renderApp()" class="shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold border ${state.filterSubject === 'all' ? 'bg-slate-900 text-white' : 'bg-white text-slate-600 border-slate-200'}">📚 Semua Mapel</button>
-          ${Object.values(SUBJECTS).map(s => `<button onclick="state.filterSubject='${s.id}'; renderApp()" class="shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold border ${state.filterSubject === s.id ? 'bg-indigo-600 text-white' : 'bg-white text-slate-600 border-slate-200'}">${s.icon} ${s.name}</button>`).join('')}
+        <div class="flex flex-wrap gap-1.5 mb-4">
+          <button onclick="state.filterSubject='all'; renderApp()" class="px-3 py-1.5 rounded-xl text-xs font-bold border transition ${state.filterSubject === 'all' ? 'bg-slate-900 text-white border-slate-900' : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'}">📚 Semua Mapel</button>
+          ${Object.values(SUBJECTS).map(s => `<button onclick="state.filterSubject='${s.id}'; renderApp()" class="px-3 py-1.5 rounded-xl text-xs font-bold border transition ${state.filterSubject === s.id ? 'bg-indigo-600 text-white border-indigo-600' : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'}">${s.icon} ${s.name}</button>`).join('')}
         </div>
 
         ${locked ? `<div class="bg-white rounded-3xl p-8 text-center text-sm text-slate-500">🔒 Level ${sel.level} masih terkunci. Kalahkan Bos Level ${kid.unlocked_level} terlebih dahulu!</div>`
@@ -1338,9 +1338,11 @@
       const myChats = state.chatLogs.filter(c => c.student_id === kid.id);
       return `
         <div class="bg-white rounded-3xl border border-slate-200 shadow-soft overflow-hidden flex flex-col" style="height:calc(100vh - 210px); min-height:440px;">
-          <div class="px-5 py-4 bg-gradient-to-r from-violet-600 to-indigo-600 text-white flex items-center gap-3">
-            <div class="w-10 h-10 rounded-2xl bg-white/20 flex items-center justify-center text-2xl">🤖</div>
-            <div><h2 class="font-display font-bold text-lg leading-tight">Kakak Mentor AI (Gemini)</h2><p class="text-xs text-indigo-100">Mode Sokratik — membantumu menemukan jawaban sendiri!</p></div>
+          <div class="px-5 py-4 bg-gradient-to-r from-violet-600 to-indigo-600 text-white flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-10 h-10 rounded-2xl bg-white/20 flex items-center justify-center text-2xl shrink-0">🤖</div>
+              <div class="min-w-0"><h2 class="font-display font-bold text-lg leading-tight truncate">Kakak Mentor AI (Gemini)</h2><p class="text-xs text-indigo-100 truncate">Mode Sokratik — membantumu menemukan jawaban sendiri!</p></div>
+            </div>
           </div>
           <div id="mentor-chat-scroll" class="flex-1 overflow-y-auto p-4 space-y-3 bg-slate-50">
             <div class="flex justify-start"><div class="max-w-[85%] px-4 py-3 rounded-2xl bg-white border border-slate-200 text-sm text-slate-800 shadow-sm">Halo ${escapeHtml(kid.name)}! 👋 Aku Kakak Mentor AI. Ada pelajaran, eksperimen, atau pertanyaan rasa ingin tahu yang mau kita bahas hari ini?</div></div>
@@ -1352,6 +1354,73 @@
           </form>
         </div>
       `;
+    }
+
+    function renderAiChatMonitorSection(kidsList) {
+      return `
+        <div class="bg-white rounded-3xl border border-slate-200 p-5 shadow-card mt-6">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+            <h3 class="font-display font-bold text-base sm:text-lg text-slate-900">🤖 Pantauan Obrolan Kakak Mentor AI</h3>
+            <span class="text-[11px] font-semibold text-slate-400">Tersinkron otomatis</span>
+          </div>
+          <p class="text-xs text-slate-500 mb-4">Lihat pertanyaan dan diskusi anak bersama Kakak AI, atau reset riwayat obrolannya.</p>
+          ${kidsList.length === 0 ? `<p class="text-xs text-slate-400">Belum ada peserta.</p>` : `
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              ${kidsList.map(k => {
+                const chats = state.chatLogs.filter(c => c.student_id === k.id);
+                return `
+                  <div class="rounded-2xl bg-slate-50 border border-slate-200 p-4 flex flex-col justify-between">
+                    <div>
+                      <div class="flex items-center justify-between gap-2 pb-2.5 mb-2.5 border-b border-slate-200/80">
+                        <div class="flex items-center gap-2 min-w-0">
+                          <span class="text-xl">${escapeHtml(k.avatar)}</span>
+                          <div class="min-w-0">
+                            <div class="font-bold text-sm text-slate-900 truncate">${escapeHtml(k.name)}</div>
+                            <div class="text-[11px] text-slate-500">${chats.length} pesan tersimpan</div>
+                          </div>
+                        </div>
+                        ${chats.length > 0 ? `
+                          <button onclick="confirmClearMentorChat('${k.id}')" class="px-2.5 py-1.5 rounded-xl bg-white border border-rose-200 text-rose-600 hover:bg-rose-50 text-xs font-bold shrink-0">🗑️ Reset Chat</button>
+                        ` : ''}
+                      </div>
+
+                      <div class="max-h-56 overflow-y-auto space-y-2 pr-1">
+                        ${chats.length === 0 ? `
+                          <p class="text-xs text-slate-400 text-center py-6">Belum ada riwayat chat dengan Kakak AI.</p>
+                        ` : chats.map(c => `
+                          <div class="p-2.5 rounded-xl text-xs whitespace-pre-line ${c.sender === 'user' ? 'bg-indigo-600 text-white ml-4' : 'bg-white border border-slate-200 text-slate-700 mr-4'}">
+                            <div class="text-[10px] font-extrabold opacity-75 mb-0.5">${c.sender === 'user' ? escapeHtml(k.name) : '🤖 Kakak AI'}</div>
+                            ${escapeHtml(c.message)}
+                          </div>
+                        `).join('')}
+                      </div>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          `}
+        </div>
+      `;
+    }
+
+    function confirmClearMentorChat(studentId) {
+      const kidName = state.users[studentId]?.name || 'peserta';
+      openConfirm(
+        `Reset Chat Kakak AI (${kidName})?`,
+        `Seluruh riwayat percakapan ${kidName} di tab Kakak AI akan dihapus bersih dari database agar bisa memulai obrolan baru dari awal.`,
+        async () => {
+          const { error } = await sb.from('ai_chat_logs').delete().eq('student_id', studentId);
+          if (error) {
+            showToast('Gagal mereset chat: ' + error.message, 'error');
+            return;
+          }
+          state.chatLogs = state.chatLogs.filter(c => c.student_id !== studentId);
+          playSfx('click');
+          showToast(`Chat Kakak AI milik ${kidName} berhasil direset! ✨`, 'success');
+          renderApp();
+        }
+      );
     }
 
     async function callMentorApi(student, question, contextText = '') {
@@ -2203,7 +2272,8 @@
             sb.from('submissions').delete().neq('id', ''),
             sb.from('reading_logs').delete().neq('id', ''),
             sb.from('redemptions').delete().neq('id', ''),
-            sb.from('notifications').delete().neq('id', '')
+            sb.from('notifications').delete().neq('id', ''),
+            sb.from('ai_chat_logs').delete().neq('id', '')
           ]);
           playSfx('coin');
           showToast('Semua progres berhasil dibersihkan ke 0! ✨', 'success');
@@ -2267,6 +2337,7 @@
             return `<div class="p-3.5 rounded-2xl bg-amber-50 border border-amber-200 flex flex-col sm:flex-row justify-between gap-2"><div><div class="text-xs font-extrabold text-amber-900">${escapeHtml(k?.name)} — "${escapeHtml(l.book_title)}"</div><p class="text-xs sm:text-sm italic text-slate-700 mt-0.5">"${escapeHtml(l.reflection)}"</p></div><button onclick="clapLog('${l.id}')" ${l.parent_clapped ? 'disabled' : ''} class="shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold ${l.parent_clapped ? 'bg-emerald-100 text-emerald-700' : 'bg-rose-600 text-white'}">${l.parent_clapped ? '👏 Dipuji' : '👏 Puji & +15 🎵'}</button></div>`;
           }).join('')}</div>`}
         </div>
+        ${renderAiChatMonitorSection(kids)}
       `;
     }
 
