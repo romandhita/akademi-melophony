@@ -26,8 +26,16 @@ const CORS_HEADERS = {
  * agar tetap stabil jika Google memperbarui nama model default.
  */
 async function callGeminiAPI(apiKey, payload) {
-  const preferredModel = process.env.GEMINI_MODEL || 'gemini-2.5-flash';
-  const candidateModels = [...new Set([preferredModel, 'gemini-2.5-flash', 'gemini-2.0-flash'])];
+  const preferredModel = process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite';
+  const candidateModels = [
+    ...new Set([
+      preferredModel,
+      'gemini-3.5-flash-lite',
+      'gemini-3.8-flash',
+      'gemini-3.1-flash-lite',
+      'gemini-3-flash-preview'
+    ])
+  ];
 
   let lastError = 'Gagal terhubung ke layanan Gemini AI.';
 
@@ -49,15 +57,19 @@ async function callGeminiAPI(apiKey, payload) {
       const errMsg = errBody?.error?.message || `HTTP ${response.status}`;
       lastError = `${model}: ${errMsg}`;
 
-      // Jika model tidak ditemukan (404), coba kandidat model berikutnya
-      if (response.status === 404) {
+      // Jika model tidak ditemukan / sudah dihentikan (404 / 400), coba kandidat model berikutnya
+      const isModelUnavailable =
+        response.status === 404 ||
+        (response.status === 400 && /not found|deprecated|retired|unsupported/i.test(errMsg));
+
+      if (isModelUnavailable) {
         continue;
       }
-      // Untuk error kuota/server lain, langsung lempar agar ditangani rapi
+      // Untuk error kuota/API Key lain, langsung lempar agar ditangani rapi
       throw new Error(lastError);
     } catch (err) {
       lastError = err.message || lastError;
-      if (!String(lastError).includes('404')) {
+      if (!/404|not found|deprecated|retired/i.test(String(lastError))) {
         throw new Error(lastError);
       }
     }
